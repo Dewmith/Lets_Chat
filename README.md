@@ -10,6 +10,7 @@ A simple browser-based chat app for the same local network using FastAPI, WebSoc
 - System join and leave messages
 - Server-generated timestamps
 - Connection status indicator
+- LAN QR popup for quick phone joining
 - Client-side and server-side input validation
 - Graceful disconnect handling with automatic reconnect attempts
 - Responsive layout for phones and laptops
@@ -53,14 +54,17 @@ Then open the chat in a browser on the host machine:
 http://127.0.0.1:8000
 ```
 
+On a desktop or laptop browser, a QR popup will appear automatically once per page load if the app can detect a LAN address. You can close it without affecting the chat, and reopen it later with the `Show QR` button.
+
 ## LAN Testing
 
 1. Connect the host machine and test devices to the same Wi-Fi network.
 2. Run `ipconfig` on the host machine and find the IPv4 address for the active Wi-Fi adapter.
 3. If Windows Firewall prompts you, allow Python on private networks.
 4. Open `http://HOST_IP:8000` on another phone or laptop on the same LAN.
-5. Join the room with different usernames on two devices.
-6. Send messages from each device and confirm they appear instantly on the other device.
+5. Or scan the QR code shown on the host machine from a phone camera.
+6. Join the room with different usernames on two devices.
+7. Send messages from each device and confirm they appear instantly on the other device.
 
 Example LAN URL:
 

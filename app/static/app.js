@@ -7,6 +7,7 @@ const state = {
   username: "",
   reconnectTimer: null,
   intentionalClose: false,
+  serverInfo: null,
 };
 
 const joinPanel = document.getElementById("joinPanel");
@@ -23,6 +24,14 @@ const messageError = document.getElementById("messageError");
 const statusText = document.getElementById("statusText");
 const connectionStatus = document.getElementById("connectionStatus");
 const currentUserLabel = document.getElementById("currentUserLabel");
+const qrButton = document.getElementById("qrButton");
+const qrModal = document.getElementById("qrModal");
+const qrCloseButton = document.getElementById("qrCloseButton");
+const qrImage = document.getElementById("qrImage");
+const shareUrlText = document.getElementById("shareUrlText");
+const shareUrlListWrap = document.getElementById("shareUrlListWrap");
+const shareUrlList = document.getElementById("shareUrlList");
+const qrErrorText = document.getElementById("qrErrorText");
 
 
 function setStatus(label, mode) {
@@ -39,6 +48,64 @@ function showJoinError(text) {
 
 function showMessageError(text) {
   messageError.textContent = text;
+}
+
+
+function closeQrModal() {
+  qrModal.classList.add("hidden");
+  qrModal.setAttribute("aria-hidden", "true");
+}
+
+
+function openQrModal() {
+  if (!state.serverInfo || !state.serverInfo.share_url || !state.serverInfo.qr_code_url) {
+    return;
+  }
+
+  qrImage.src = state.serverInfo.qr_code_url;
+  qrImage.alt = `QR code for ${state.serverInfo.share_url}`;
+  shareUrlText.textContent = state.serverInfo.share_url;
+  qrErrorText.textContent = "";
+
+  shareUrlList.innerHTML = "";
+  const alternativeUrls = (state.serverInfo.share_urls || []).filter(
+    (url) => url !== state.serverInfo.share_url
+  );
+
+  if (alternativeUrls.length > 0) {
+    alternativeUrls.forEach((url) => {
+      const item = document.createElement("li");
+      item.textContent = url;
+      shareUrlList.appendChild(item);
+    });
+    shareUrlListWrap.classList.remove("hidden");
+  } else {
+    shareUrlListWrap.classList.add("hidden");
+  }
+
+  qrModal.classList.remove("hidden");
+  qrModal.setAttribute("aria-hidden", "false");
+}
+
+
+async function loadServerInfo() {
+  try {
+    const response = await fetch("/server-info");
+    if (!response.ok) {
+      throw new Error("Unable to load LAN details.");
+    }
+
+    const info = await response.json();
+    if (!info.share_url || !info.qr_code_url) {
+      qrErrorText.textContent = "LAN sharing info was not detected on this device.";
+      return;
+    }
+
+    state.serverInfo = info;
+    qrButton.classList.remove("hidden");
+  } catch (error) {
+    qrErrorText.textContent = "Unable to prepare the QR code right now.";
+  }
 }
 
 
@@ -269,5 +336,19 @@ window.addEventListener("beforeunload", () => {
   }
 });
 
+qrButton.addEventListener("click", openQrModal);
+qrCloseButton.addEventListener("click", closeQrModal);
+qrModal.addEventListener("click", (event) => {
+  if (event.target === qrModal) {
+    closeQrModal();
+  }
+});
+window.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !qrModal.classList.contains("hidden")) {
+    closeQrModal();
+  }
+});
+
 
 setStatus("Disconnected", "is-offline");
+loadServerInfo();

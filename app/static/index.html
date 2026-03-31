@@ -17,9 +17,11 @@
             Pick a name, join the shared room, and chat in real time with any device that can reach this server.
           </p>
         </div>
-        <div class="status-pill is-offline" id="connectionStatus">
-          <span class="status-dot"></span>
-          <span id="statusText">Disconnected</span>
+        <div class="header-actions">
+          <div class="status-pill is-offline" id="connectionStatus">
+            <span class="status-dot"></span>
+            <span id="statusText">Disconnected</span>
+          </div>
         </div>
       </header>
 
@@ -49,8 +51,11 @@
 
       <section class="chat-panel hidden" id="chatPanel">
         <div class="chat-meta">
-          <span>Room: Lobby</span>
-          <span id="currentUserLabel">Not connected</span>
+          <div class="chat-meta-primary">
+            <span>Room: Lobby</span>
+            <span id="currentUserLabel">Not connected</span>
+          </div>
+          <button class="secondary-button hidden" id="qrButton" type="button">Show QR</button>
         </div>
 
         <div class="messages" id="messages" aria-live="polite">
@@ -75,6 +80,29 @@
         <p class="error-text" id="messageError" aria-live="polite"></p>
       </section>
     </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="qrModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+      <button class="modal-close secondary-button" id="qrCloseButton" type="button" aria-label="Close QR popup">Close</button>
+      <p class="eyebrow">Quick Join</p>
+      <h2 id="qrModalTitle">Scan this code from your phone</h2>
+      <p class="modal-copy">
+        Connect your phone to the same Wi-Fi network, then scan the QR code to open this chat directly.
+      </p>
+      <div class="qr-preview">
+        <img id="qrImage" alt="LAN chat QR code">
+      </div>
+      <div class="share-link-block">
+        <span class="share-label">LAN URL</span>
+        <code id="shareUrlText"></code>
+      </div>
+      <div class="share-list hidden" id="shareUrlListWrap">
+        <span class="share-label">Other detected LAN addresses</span>
+        <ul class="share-list-items" id="shareUrlList"></ul>
+      </div>
+      <p class="helper-text" id="qrErrorText"></p>
+    </div>
   </div>
 
   <script src="/static/app.js" defer></script>
