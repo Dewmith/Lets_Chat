@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LAN Chat</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <main class="app-card">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Offline LAN Chat</p>
+          <h1>Simple local messaging for the same Wi-Fi network</h1>
+          <p class="subtitle">
+            Pick a name, join the shared room, and chat in real time with any device that can reach this server.
+          </p>
+        </div>
+        <div class="status-pill is-offline" id="connectionStatus">
+          <span class="status-dot"></span>
+          <span id="statusText">Disconnected</span>
+        </div>
+      </header>
+
+      <section class="join-panel" id="joinPanel">
+        <div class="panel-heading">
+          <h2>Join the room</h2>
+          <p>Everyone uses the same chat room. Usernames are shared with other people on the LAN.</p>
+        </div>
+
+        <form id="joinForm" class="join-form" autocomplete="off">
+          <label for="usernameInput">Username</label>
+          <div class="join-row">
+            <input
+              id="usernameInput"
+              name="username"
+              type="text"
+              maxlength="24"
+              placeholder="Enter a username"
+              required
+            >
+            <button type="submit">Connect</button>
+          </div>
+          <p class="helper-text">2 to 24 characters. Letters, numbers, spaces, hyphens, and underscores only.</p>
+          <p class="error-text" id="joinError" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="chat-panel hidden" id="chatPanel">
+        <div class="chat-meta">
+          <span>Room: Lobby</span>
+          <span id="currentUserLabel">Not connected</span>
+        </div>
+
+        <div class="messages" id="messages" aria-live="polite">
+          <div class="empty-state" id="emptyState">
+            Messages will appear here after you connect.
+          </div>
+        </div>
+
+        <form id="messageForm" class="composer" autocomplete="off">
+          <label class="sr-only" for="messageInput">Message</label>
+          <input
+            id="messageInput"
+            name="message"
+            type="text"
+            maxlength="500"
+            placeholder="Type a message"
+            disabled
+            required
+          >
+          <button id="sendButton" type="submit" disabled>Send</button>
+        </form>
+        <p class="error-text" id="messageError" aria-live="polite"></p>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
